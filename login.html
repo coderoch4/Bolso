@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Bolso – entrar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="auth">
+<h1>Bolso</h1><p class="mut">Seu controle financeiro pessoal.</p>
+<div class="seg"><button type="button" id="t-in" class="on">Entrar</button><button type="button" id="t-up">Criar conta</button></div>
+<form id="f">
+<label for="us">Usuário</label><input id="us" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" required>
+<label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" minlength="6" required>
+<div id="w2" style="display:none"><label for="pw2">Repetir senha</label><input id="pw2" type="password" autocomplete="new-password" minlength="6"></div>
+<p id="hint" class="note" style="display:none;margin:12px 0 0;text-align:left">Anote sua senha: sem e-mail, não há recuperação pelo app.</p>
+<button class="btn" id="go" type="submit">Entrar</button>
+<div id="msg" role="status"></div>
+</form>
+</main>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>

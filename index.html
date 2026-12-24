@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Bolso – controle financeiro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+<header><div class="hl"><button class="ib" id="back" aria-label="Voltar" style="display:none">←</button><h1>Bolso</h1><button class="ib" id="theme" aria-label="Alternar tema"></button><button class="ib" id="eye" aria-label="Ocultar valores"></button></div>
+<div class="mon"><button class="ib" id="prev" aria-label="Mês anterior">‹</button><span id="mlabel"></span><button class="ib" id="next" aria-label="Próximo mês">›</button></div></header>
+<main>
+<section class="view on" id="v-home">
+ <div class="hero"><small>Saldo do mês</small><div class="num" id="saldo"></div>
+  <div class="row"><div><small>Receitas</small><div class="v up" id="rec"></div></div><div><small>Gastos</small><div class="v dn" id="gas"></div></div></div></div>
+ <div class="card"><h2>Para onde foi o dinheiro</h2><div class="donut"><svg viewBox="0 0 42 42" id="dn"></svg><div class="leg" id="leg"></div></div></div>
+ <div class="card"><h2>Últimos lançamentos</h2><div id="last"></div></div>
+</section>
+<section class="view" id="v-lanc"><div class="chips" id="chips"></div><div id="list"></div></section>
+<section class="view" id="v-orc"><div class="card" style="margin-top:0"><h2>Limites por categoria</h2><div id="buds"></div></div>
+ <p class="note">Toque no valor do limite para editar. Seus dados ficam salvos na sua conta.</p><p class="note"><span id="who"></span><br><button id="logout" class="link">Sair da conta</button></p></section>
+<section class="view" id="v-cards">
+ <div class="hero"><small>Faturas do mês</small><div class="num" id="ctot" style="margin-bottom:4px"></div><small id="csub"></small></div>
+ <div class="row2"><button class="btn" id="add-cp">+ Compra no cartão</button><button class="btn alt" id="add-card">+ Cartão</button></div>
+ <div id="cinv"></div>
+ <div class="card"><h2>Compras parceladas</h2><div id="cpl"></div></div>
+</section>
+</main>
+<nav><button class="tab on" data-v="home"><span>🏠</span>Início</button><button class="tab" data-v="lanc"><span>🧾</span>Lançamentos</button>
+<button class="fab" id="add" aria-label="Novo lançamento">+</button>
+<button class="tab" data-v="orc"><span>🎯</span>Limites</button><button class="tab" data-v="cards"><span>💳</span>Cartões</button></nav>
+<div class="sheet" id="sh"><div class="panel" role="dialog" aria-label="Lançamento">
+ <button type="button" class="link" id="sh-back" style="margin:0 0 8px">← Voltar</button>
+ <div class="seg"><button data-t="out" class="on">Gasto</button><button data-t="in">Receita</button></div>
+ <label for="f-v">Valor (R$)</label><input id="f-v" class="big" inputmode="decimal" placeholder="0,00">
+ <label for="f-d">Descrição</label><input id="f-d" placeholder="Ex.: Mercado">
+ <label for="f-c">Categoria</label><select id="f-c"></select>
+ <button type="button" class="link" id="nc-open">+ Nova categoria</button>
+ <div id="nc"><div class="r"><input id="nc-i" maxlength="4" placeholder="😀" aria-label="Ícone da categoria"><input id="nc-n" maxlength="24" placeholder="Nome da categoria" aria-label="Nome da categoria"></div><div id="nc-em"></div><button type="button" class="btn" id="nc-ok">Criar categoria</button></div>
+ <label for="f-dt">Data</label><input id="f-dt" type="date">
+ <div class="acts"><button class="btn del" id="f-del" style="display:none">Excluir</button><button class="btn" id="f-ok">Salvar</button></div>
+</div></div>
+<div class="sheet" id="sh2"><div class="panel" role="dialog" aria-label="Compra no cartão">
+ <button type="button" class="link" id="s2-back" style="margin:0 0 8px">← Voltar</button>
+ <h2>Compra no cartão</h2>
+ <label for="p-v">Valor total (R$)</label><input id="p-v" class="big" inputmode="decimal" placeholder="0,00">
+ <label for="p-d">Descrição</label><input id="p-d" placeholder="Ex.: Notebook">
+ <div class="two"><div><label for="p-n">Parcelas</label><input id="p-n" type="number" min="1" max="48" value="1" inputmode="numeric"></div><div><label for="p-dt">Data da compra</label><input id="p-dt" type="date"></div></div>
+ <div class="note" id="p-prev" style="margin-top:6px"></div>
+ <label for="p-card">Cartão</label><select id="p-card"></select>
+ <label for="p-c">Categoria</label><select id="p-c"></select>
+ <div class="acts"><button class="btn del" id="p-del" style="display:none">Excluir</button><button class="btn" id="p-ok">Salvar</button></div>
+</div></div>
+<div class="sheet" id="sh3"><div class="panel" role="dialog" aria-label="Cartão de crédito">
+ <button type="button" class="link" id="s3-back" style="margin:0 0 8px">← Voltar</button>
+ <h2>Cartão de crédito</h2>
+ <label for="k-n">Banco ou apelido</label><input id="k-n" maxlength="20" placeholder="Ex.: Nubank">
+ <label for="k-i">Ícone</label><input id="k-i" maxlength="4" placeholder="💳"><div id="k-em"></div>
+ <div class="two"><div><label for="k-c">Dia do fechamento</label><input id="k-c" type="number" min="1" max="31" inputmode="numeric" placeholder="Ex.: 3"></div><div><label for="k-v">Dia do vencimento</label><input id="k-v" type="number" min="1" max="31" inputmode="numeric" placeholder="Ex.: 10"></div></div>
+ <div class="acts"><button class="btn del" id="k-del" style="display:none">Excluir</button><button class="btn" id="k-ok">Salvar</button></div>
+</div></div>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
