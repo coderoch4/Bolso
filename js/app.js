@@ -2,7 +2,9 @@ import { sb } from "./supabase.js";
 const $ = id => document.getElementById(id);
 const { data: { session } } = await sb.auth.getSession();
 if (!session) { location.replace("login.html"); throw new Error("sem sessão"); }
-const U = session.user;
+const me = (await sb.rpc("app_me")).data;
+if (!me) { location.replace("login.html"); throw new Error("sem login"); }
+const U = { id: me.id };
 
 // ---------- estado ----------
 let S = { tx: [], cats: [], lim: {}, cards: [], cp: [], paid: {}, set: {} }, CM = new Map();
@@ -197,7 +199,7 @@ $("add").onclick = () => openSheet();
 $("add-cp").onclick = () => openCp(); $("add-card").onclick = () => openCard();
 $("sh-back").onclick = () => close("sh"); $("s2-back").onclick = () => close("sh2"); $("s3-back").onclick = () => close("sh3");
 ["sh", "sh2", "sh3"].forEach(id => $(id).onclick = e => { if (e.target === $(id)) close(id); });
-$("logout").onclick = async () => { await sb.auth.signOut(); location.replace("login.html"); };
+$("logout").onclick = async () => { await sb.rpc("app_logout"); await sb.auth.signOut(); location.replace("login.html"); };
 document.body.addEventListener("click", async e => {
   const g = s => e.target.closest(s); let x;
   if (x = g(".tx")) { if (x.dataset.id) openSheet(S.tx.find(t => t.id === x.dataset.id)); else if (x.dataset.cp) openCp(S.cp.find(p => p.id === x.dataset.cp)); return; }
@@ -210,4 +212,4 @@ document.body.addEventListener("click", async e => {
 // ---------- início ----------
 try { await loadAll(); }
 catch (e) { document.body.innerHTML = '<p style="padding:24px">Não foi possível carregar seus dados. Confira se o <b>schema.sql</b> foi executado no Supabase e se o <b>js/config.js</b> está preenchido.</p>'; throw e; }
-$("who").textContent = "Usuário: " + U.email.split("@")[0]; applyTheme(); render();
+$("who").textContent = "Usuário: " + me.username; applyTheme(); render();
